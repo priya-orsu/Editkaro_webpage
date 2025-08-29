@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Editkaro.in — Portfolio</title>
+  <meta name="description" content="Editkaro.in — Social media marketing & video editing portfolio"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --surface:#121318;
+      --surface-2:#171923;
+      --text:#e9eef5;
+      --muted:#b8c0cc;
+      --brand:#7c5cff; /* purple */
+      --brand-2:#28e6a5; /* teal */
+      --danger:#ff5c80;
+      --shadow: 0 10px 30px rgba(28,28,51,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; background: radial-gradient(1200px 800px at 80% -10%, rgba(124,92,255,.15), transparent),radial-gradient(800px 600px at -10% 20%, rgba(40,230,165,.1), transparent), var(--bg); color:var(--text);
+    }
+    a{color:inherit}
+    .container{width:min(1200px, 92vw); margin-inline:auto}
+
+    /* Header */
+    header{ position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(10px); background:linear-gradient(180deg, rgba(11,12,16,.85) 0%, rgba(11,12,16,.55) 100%); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 0}
+    .brand{ display:flex; align-items:center; gap:12px; text-decoration:none}
+    .logo{width:40px; height:40px; border-radius:12px; background:conic-gradient(from 180deg, var(--brand), var(--brand-2)); display:grid; place-items:center; color:#0b0c10; font-weight:900; box-shadow:0 8px 22px rgba(124,92,255,.35)}
+    .brand h1{ font-size:18px; margin:0; letter-spacing:.3px}
+    .chip{ font-size:11px; padding:.25rem .55rem; border-radius:999px; background:rgba(124,92,255,.15); border:1px solid rgba(124,92,255,.35); color:#cfc6ff}
+
+    .right{ display:flex; align-items:center; gap:10px}
+    .btn{ --bgc:linear-gradient(135deg, var(--brand), #5a7bff); appearance:none; border:none; background:var(--bgc); color:#fff; padding:.7rem 1rem; border-radius:999px; font-weight:600; cursor:pointer; box-shadow: 0 6px 18px rgba(124,92,255,.35); transition:transform .2s ease, box-shadow .2s ease}
+    .btn:hover{ transform:translateY(-1px); box-shadow: 0 8px 24px rgba(124,92,255,.45)}
+    .btn.ghost{ background:transparent; border:1px solid rgba(255,255,255,.15); color:var(--text); box-shadow:none}
+
+    /* Hero */
+    .hero{ padding:28px 0 18px}
+    .hero-grid{ display:grid; grid-template-columns: 1.2fr .8fr; gap:24px; align-items:center}
+    .headline{ font-size: clamp(28px, 3vw + 12px, 46px); line-height:1.05; margin:0 0 8px; letter-spacing:-.5px}
+    .sub{ color:var(--muted); margin:0 0 14px}
+    .stats{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px}
+    .stat{ background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08); padding:10px 14px; border-radius:12px}
+    .stat b{ font-size:18px}
+
+    .hero-card{ background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+    .filters{ display:flex; gap:10px; flex-wrap:wrap}
+    .pill{ padding:.55rem .85rem; border-radius:999px; background:#11131a; border:1px solid rgba(255,255,255,.08); cursor:pointer; transition:all .18s ease; font-weight:600; color:#cfd7e4}
+    .pill:hover{ transform:translateY(-1px)}
+    .pill.active{ background:linear-gradient(135deg, rgba(124,92,255,.25), rgba(40,230,165,.18)); border-color:rgba(124,92,255,.5); color:#fff}
+
+    .searchbar{ display:flex; gap:10px; margin-top:12px}
+    .searchbar input{ flex:1; padding:.8rem 1rem; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1117; color:var(--text)}
+    .searchbar .select{ padding:.8rem 1rem; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1117; color:var(--text)}
+
+    /* Grid */
+    .section{ padding:18px 0 60px}
+    .grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:16px}
+
+    .card{ position:relative; overflow:hidden; border-radius:16px; background:var(--surface-2); border:1px solid rgba(255,255,255,.06); cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.25); transform:translateZ(0)}
+    .thumb{ aspect-ratio:16/9; width:100%; object-fit:cover; display:block; background:#0f1117}
+    .card video{ width:100%; height:100%; object-fit:cover; display:block }
+    .card .overlay{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.0) 40%, rgba(0,0,0,.7) 100%); display:flex; align-items:flex-end; padding:12px}
+    .meta{ display:flex; align-items:center; justify-content:space-between; width:100%; gap:10px}
+    .meta .title{ font-weight:700; font-size:14px; margin:0}
+    .badge{ font-size:10px; background:rgba(124,92,255,.25); border:1px solid rgba(124,92,255,.45); padding:.25rem .5rem; border-radius:999px}
+    .play{ position:absolute; top:10px; right:10px; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.15); width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-size:12px}
+
+    .card:hover{ outline:1px solid rgba(124,92,255,.45)}
+    .card:hover .play{ transform:scale(1.05)}
+
+    /* Modal */
+    .modal{ position:fixed; inset:0; background:rgba(0,0,0,.65); display:none; align-items:center; justify-content:center; padding:20px; z-index:100}
+    .modal.open{ display:flex; animation:fadeIn .15s ease}
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1}}
+    .modal-card{ width:min(1000px, 92vw); background:#0b0c10; border:1px solid rgba(255,255,255,.08); border-radius:16px; overflow:hidden; box-shadow: var(--shadow)}
+    .modal-header{ display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:#0f1117; border-bottom:1px solid rgba(255,255,255,.06)}
+    .modal-title{ margin:0; font-size:14px}
+    .modal-body{ padding:0; background:#000}
+    .modal video, .modal iframe{ width:100%; height:min(70vh, 70vw * 9 / 16); display:block; background:#000 }
+    .x{ background:transparent; border:none; color:#fff; font-size:24px; cursor:pointer}
+
+    /* Footer */
+    footer{ padding:36px 0; border-top:1px solid rgba(255,255,255,.06); color:#b9c3d4}
+    .fgrid{ display:grid; grid-template-columns: 1fr auto; gap:16px; align-items:center}
+    .soc{ display:flex; gap:10px}
+    .soc a{ padding:.55rem .7rem; border:1px solid rgba(255,255,255,.12); border-radius:10px; text-decoration:none}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns:1fr; gap:16px }
+      .right{ display:none }
+      .filters{ overflow-x:auto; padding-bottom:6px }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a href="#" class="brand" aria-label="Editkaro Home">
+      <div class="logo">EK</div>
+      <div>
+        <h1>Editkaro.in</h1>
+        <span class="chip">Social Media Marketing · Video Editing</span>
+      </div>
+    </a>
+    <div class="right">
+      <button class="btn ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+      <a class="btn" href="#portfolio">View Work</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h2 class="headline">Cutting-edge edits that <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">drive attention</span> & conversions.</h2>
+      <p class="sub">Shorts to documentaries, gaming to eCommerce — Editkaro crafts scroll-stopping visuals for brands, creators, and campaigns.</p>
+      <div class="stats">
+        <div class="stat"><b>800M+</b> views shipped</div>
+        <div class="stat"><b>1200+</b> videos delivered</div>
+        <div class="stat"><b>50+</b> brands served</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="filters" id="filters"></div>
+      <div class="searchbar">
+        <input id="search" type="search" placeholder="Search by title or tag…" aria-label="Search portfolio"/>
+        <select id="sort" class="select" aria-label="Sort">
+          <option value="recent">Sort: Most recent</option>
+          <option value="title">Sort: Title A–Z</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container hero-card">
+    <h3 style="margin:0 0 8px">Let’s collaborate</h3>
+    <p class="sub" style="margin:0 0 12px">Have raw footage or an upcoming campaign? Get a tailored quote within 24 hours.</p>
+    <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll reach out shortly.'); this.reset()" style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+      <input required placeholder="Name" style="padding:.8rem 1rem; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1117; color:var(--text)">
+      <input required type="email" placeholder="Email" style="padding:.8rem 1rem; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1117; color:var(--text)">
+      <input placeholder="Company / Brand" style="grid-column: span 2; padding:.8rem 1rem; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1117; color:var(--text)">
+      <textarea placeholder="Project details" rows="4" style="grid-column: span 2; padding:1rem; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:#0f1117; color:var(--text)"></textarea>
+      <button class="btn" style="grid-column: span 2; justify-self:start">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container fgrid">
+    <div>© <span id="year"></span> Editkaro.in • Built with ♥ for VaultofCodes</div>
+    <div class="soc">
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <a href="#" aria-label="Twitter">Twitter/X</a>
+      <a href="#" aria-label="YouTube">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modaltitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h4 class="modal-title" id="modaltitle">Playing…</h4>
+      <button class="x" id="closeModal" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  const CATEGORIES = [
+    "All",
+    "Short-form",
+    "Long-form",
+    "Gaming",
+    "Football",
+    "eCommerce Ads",
+    "Documentary",
+    "Color Grading",
+    "Anime",
+    "Ads"
+  ];
+
+  // ▼ Sample data. Replace items with your own assets (mp4 URLs or YouTube IDs)
+  const ITEMS = [
+    { id: 1, title: "Reel: Product Hype", cat: "Short-form", type: "mp4", src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", poster: "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop", tags:["reels","ads"], date:"2025-08-13" },
+    { id: 2, title: "YouTube Edit: Travel Vlog", cat: "Long-form", type: "mp4", src: "https://www.w3schools.com/html/mov_bbb.mp4", poster: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop", tags:["vlog"], date:"2025-07-18" },
+    { id: 3, title: "Montage: Battle Royale", cat: "Gaming", type: "youtube", yt:"x7X9w_GIm1s", poster:"https://img.youtube.com/vi/x7X9w_GIm1s/hqdefault.jpg", tags:["fps","montage"], date:"2025-06-30" },
+    { id: 4, title: "Highlight: Derby Day", cat: "Football", type: "youtube", yt:"H14bBuluwB8", poster:"https://img.youtube.com/vi/H14bBuluwB8/hqdefault.jpg", tags:["sports"], date:"2025-08-01" },
+    { id: 5, title: "UGC: Skincare Ad", cat: "eCommerce Ads", type: "mp4", src:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", poster:"https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1200&auto=format&fit=crop", tags:["ugc","beauty"], date:"2025-08-10" },
+    { id: 6, title: "Mini Doc: Founder Story", cat: "Documentary", type: "youtube", yt:"7NOSDKb0HlU", poster:"https://img.youtube.com/vi/7NOSDKb0HlU/hqdefault.jpg", tags:["brand"], date:"2025-05-05" },
+    { id: 7, title: "Before/After: Color Grade", cat: "Color Grading", type: "mp4", src:"https://www.w3schools.com/html/movie.mp4", poster:"https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1200&auto=format&fit=crop", tags:["grading"], date:"2025-04-21" },
+    { id: 8, title: "AMV: Anime Beat Sync", cat: "Anime", type: "youtube", yt:"E9wSgZ7Wm0E", poster:"https://img.youtube.com/vi/E9wSgZ7Wm0E/hqdefault.jpg", tags:["amv"], date:"2025-08-05" },
+    { id: 9, title: "Performance Ad: D2C", cat: "Ads", type: "mp4", src:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", poster:"https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop", tags:["d2c","meta"], date:"2025-07-29" }
+  ];
+
+  const state = { cat: 'All', q: '', sort: 'recent' };
+
+  const $ = (sel, el=document) => el.querySelector(sel);
+  const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+
+  const filtersWrap = document.getElementById('filters');
+  const grid = document.getElementById('grid');
+  const search = document.getElementById('search');
+  const sort = document.getElementById('sort');
+  const modal = document.getElementById('modal');
+  const modalBody = document.getElementById('modalBody');
+  const modalTitle = document.getElementById('modaltitle');
+  const closeModal = document.getElementById('closeModal');
+
+  // Build category pills
+  CATEGORIES.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'pill' + (cat==='All' ? ' active' : '');
+    b.textContent = cat;
+    b.setAttribute('data-cat', cat);
+    b.onclick = () => { state.cat = cat; updateActive(); render(); };
+    filtersWrap.appendChild(b);
+  });
+
+  function updateActive(){
+    $$('.pill', filtersWrap).forEach(p => p.classList.toggle('active', p.dataset.cat === state.cat));
+  }
+
+  // Search & sort
+  search.addEventListener('input', () => { state.q = search.value.trim().toLowerCase(); render(); });
+  sort.addEventListener('change', () => { state.sort = sort.value; render(); });
+
+  function filterItems(){
+    let list = ITEMS.filter(i => state.cat==='All' || i.cat===state.cat);
+    if(state.q){ list = list.filter(i => (i.title+" "+(i.tags||[]).join(' ')).toLowerCase().includes(state.q)); }
+    if(state.sort==='recent') list.sort((a,b)=> new Date(b.date)-new Date(a.date));
+    if(state.sort==='title') list.sort((a,b)=> a.title.localeCompare(b.title));
+    return list;
+  }
+
+  function cardTemplate(item){
+    const wrap = document.createElement('article');
+    wrap.className = 'card';
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role','button');
+    wrap.setAttribute('aria-label', `Play ${item.title}`);
+
+    // Media: use <video> for mp4 with hover preview, <img> for YT thumbnail
+    if(item.type==='mp4'){
+      const v = document.createElement('video');
+      v.className = 'thumb';
+      v.muted = true; v.loop = true; v.preload = 'metadata';
+      if(item.poster) v.poster = item.poster;
+      const src = document.createElement('source');
+      src.src = item.src; src.type = 'video/mp4';
+      v.appendChild(src);
+      wrap.appendChild(v);
+      wrap.addEventListener('mouseenter', ()=> v.play().catch(()=>{}));
+      wrap.addEventListener('mouseleave', ()=> v.pause());
+    } else {
+      const img = document.createElement('img');
+      img.className = 'thumb';
+      img.loading = 'lazy';
+      img.alt = item.title;
+      img.src = item.poster;
+      wrap.appendChild(img);
+    }
+
+    const play = document.createElement('div');
+    play.className = 'play';
+    play.innerHTML = '▶';
+    wrap.appendChild(play);
+
+    const ov = document.createElement('div');
+    ov.className = 'overlay';
+    ov.innerHTML = `<div class="meta"><h3 class="title">${item.title}</h3><span class="badge">${item.cat}</span></div>`;
+    wrap.appendChild(ov);
+
+    wrap.addEventListener('click', ()=> openModal(item));
+    wrap.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); openModal(item);} });
+
+    return wrap;
+  }
+
+  function render(){
+    grid.innerHTML = '';
+    const list = filterItems();
+    if(!list.length){
+      const empty = document.createElement('div');
+      empty.className = 'hero-card';
+      empty.textContent = 'No results. Try another category or search term.';
+      grid.appendChild(empty); return;
+    }
+    list.forEach(item => grid.appendChild(cardTemplate(item)));
+  }
+
+  function openModal(item){
+    modalTitle.textContent = item.title;
+    modalBody.innerHTML = '';
+    if(item.type==='mp4'){
+      const v = document.createElement('video');
+      v.controls = true; v.autoplay = true; v.playsInline = true;
+      const s = document.createElement('source'); s.src=item.src; s.type='video/mp4';
+      v.appendChild(s); modalBody.appendChild(v);
+    } else if(item.type==='youtube'){
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${item.yt}?autoplay=1&rel=0`;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.title = item.title;
+      modalBody.appendChild(iframe);
+    }
+    modal.classList.add('open');
+  }
+
+  function close(){
+    modal.classList.remove('open');
+    modalBody.innerHTML = '';
+  }
+  closeModal.addEventListener('click', close);
+  modal.addEventListener('click', (e)=>{ if(e.target===modal) close(); });
+  window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') close(); });
+
+  // Init
+  document.getElementById('year').textContent = new Date().getFullYear();
+  render();
+</script>
+</body>
+</html>
